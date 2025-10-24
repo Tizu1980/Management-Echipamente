@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Equipment Management Dashboard</title>
+    <!-- 
+      NOTE FOR PRODUCTION: The Tailwind CDN is used here for simplicity. 
+      For a production environment, it is highly recommended to install Tailwind CSS 
+      as a PostCSS plugin to generate an optimized CSS file. This will improve performance 
+      and remove the console warning.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-primary': '#1e3a8a',
+              'brand-secondary': '#3b82f6',
+              'surface-main': '#0f172a',
+              'surface-card': '#1e293b',
+              'surface-modal': '#334155',
+              'text-primary': '#f8fafc',
+              'text-secondary': '#cbd5e1',
+              'text-muted': '#94a3b8',
+              'accent-success': '#22c55e',
+              'accent-warning': '#f59e0b',
+              'accent-danger': '#ef4444',
+            },
+          }
+        }
+      }
+    </script>
+  <style>
+    /* Custom scrollbar for Webkit browsers */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e293b; /* surface-card */
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569; /* slate-600 */
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b; /* slate-500 */
+    }
+    
+    /* Custom Date Input Styling */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      /* Hides the default icon but keeps its clickable area */
+      opacity: 0;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    
+    input[type="date"] {
+      position: relative;
+    }
+
+    /* Style the custom placeholder text */
+    input[type="date"]::before {
+      content: attr(placeholder);
+      position: absolute;
+      top: 50%;
+      left: 0.75rem; /* pl-3 */
+      transform: translateY(-50%);
+      color: #94a3b8; /* text-muted */
+      pointer-events: none; /* Let clicks pass through to the input */
+    }
+    
+    /* Hide our custom placeholder when a date is selected or the input is focused */
+    input[type="date"]:valid::before,
+    input[type="date"]:focus::before {
+      display: none;
+    }
+
+    /* Hide the browser's default date text (e.g., "mm/dd/yyyy") when empty */
+    input[type="date"] {
+        color: #f8fafc; /* text-primary */
+    }
+    input[type="date"]:invalid {
+        color: transparent;
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-surface-main text-text-primary">
+    <div id="root"></div>
+    <script type="module" src="/index.js"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

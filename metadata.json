@@ -1,0 +1,5 @@
+{
+  "name": "Equipment Management 2",
+  "description": "A web application to manage, track, and report on equipment rentals. This app is a modern, React-based recreation of an existing Python/Tkinter application, providing a rich and responsive user interface for managing equipment inventory.",
+  "requestFramePermissions": []
+}
